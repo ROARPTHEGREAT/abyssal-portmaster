@@ -1,0 +1,14 @@
+CREDITS
+=======
+Port ........ ROARPTHEGREAT (packaging, RG34XX SP testing, GitHub release)
+              https://github.com/ROARPTHEGREAT
+Engine ...... Abyssal by Deniss (TheWWWorm)
+              https://github.com/TheWWWorm/abyssal
+Game ........ Deep 3D: Submarine Odyssey by Fishlabs (you must own your own copy)
+PortMaster .. The PortMaster team           https://portmaster.games
+Westonpack .. binarycounter                 https://github.com/binarycounter/Westonpack
+StockOS MOD . cbepx-me                      https://github.com/cbepx-me/Anbernic-H700-RG-xx-StockOS-Modification
+PortMaster for StockOS MOD ... kai4man      https://github.com/kai4man/PortMaster-for-StockOS-MOD
+muOS ........ muOS community                https://muos.dev
+
+Not affiliated with any of the above. No game content is included in this package.

@@ -1,0 +1,20 @@
+# FLIGHT layout (RG34XXSP has no analog sticks, so the D-pad steers)
+# D-pad up/down  = pitch (arrow up/down)
+# D-pad left/right = A / D  (turns the sub IF Settings -> Controls -> Steering is "Always turn")
+up = up
+down = down
+left = a
+right = d
+# A fire/select, B back/pause, X switch weapon bank, Y dock / STREAM gate
+a = space
+b = esc
+x = tab
+y = e
+# L1 slower, R1 faster
+l1 = s
+r1 = w
+# L2 boost, R2 autopilot to objective
+l2 = shift
+r2 = r
+# Start = world map.  Select+Start = quit (PortMaster default)
+start = m

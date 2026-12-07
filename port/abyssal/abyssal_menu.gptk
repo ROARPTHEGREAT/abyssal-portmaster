@@ -1,0 +1,14 @@
+# SETUP / MENU layout: real arrow keys so menus and sliders work.
+up = up
+down = down
+left = left
+right = right
+a = enter
+b = esc
+x = tab
+y = e
+l1 = pageup
+r1 = pagedown
+l2 = left
+r2 = right
+start = enter

@@ -1,0 +1,30 @@
+# STICKS layout - for handhelds with TWO analog sticks (experimental: needs mouse input to reach the game)
+# Left stick  = pitch (up/down) + strafe/turn (A/D)
+# Right stick = steer (mouse movement)
+left_analog_up = up
+left_analog_down = down
+left_analog_left = a
+left_analog_right = d
+right_analog_up = mouse_movement_up
+right_analog_down = mouse_movement_down
+right_analog_left = mouse_movement_left
+right_analog_right = mouse_movement_right
+# D-pad: throttle + camera/lights
+up = w
+down = s
+left = c
+right = l
+# Face buttons
+a = space
+b = esc
+x = tab
+y = e
+# Shoulders: R1 guns, L1 harpoon
+r1 = mouse_left
+l1 = mouse_right
+# Triggers (only on devices that have them) and stick clicks: boost / autopilot / time
+l2 = shift
+r2 = t
+l3 = shift
+r3 = r
+start = m

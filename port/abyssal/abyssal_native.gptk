@@ -1,0 +1,2 @@
+# Intentionally almost empty: the game reads the D-pad and buttons itself.
+# gptokeyb only stays running so that Select+Start can still quit.

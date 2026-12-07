@@ -1,0 +1,6 @@
+headless noop kiosk crusty_x11egl
+# Only the first line that does not start with # is used.
+# If the game does not start, replace the first line with ONE of these, then try again:
+#   drm gl kiosk crusty_x11egl
+#   headless noop kiosk crusty_glx_gl4es
+#   drm gl kiosk system          (this one failed on your device: "Can't get a valid initial EGL display")

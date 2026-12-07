@@ -1,0 +1,15 @@
+# NEVER commit game data or the engine binary
+*.jar
+*.abyss
+*.arm64
+*.pck
+importer/
+content/
+saves/
+conf/*
+!conf/.keep
+pack/*
+!pack/.keep
+log.txt
+*.zip
+dist/

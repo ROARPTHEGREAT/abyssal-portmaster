@@ -1,0 +1,32 @@
+DEVICE COMPATIBILITY - read before installing
+=============================================
+Honest status: only ONE device (RG34XX SP, Stock OS MOD) has been tested by a real person.
+The rest are predictions based on the chip and on PortMaster support.
+
+Needs: 64-bit ARM, PortMaster working on the device, Weston runtime, OpenGL ES 3 GPU, ~1 GB RAM.
+
+LIKELY TO WORK (same chip as the tested one: Allwinner H700, Mali-G31, 1 GB)
+  Anbernic RG28XX H, RG34XX H, RG34XX SP, RG35XX 2024 / H / PLUS / PRO / SP,
+  RG40XX H / V, RGCUBEXX, RG SP
+  Notes: screens are 640x480 (28XX, 35XX, 40XX), 720x480 (34XX), 720x720 (CUBEXX).
+  RGCUBEXX is square: Settings -> Display -> Aspect ratio -> 4:3 or 16:9.
+  Models with no L2/R2 (35XX SP, RG SP, 28XX H and others): you lose Boost/Autopilot/Time keys.
+  Everything else is reachable. Flying, firing, docking, map all work.
+
+MIGHT WORK, SLOWER (Rockchip RK3326, Mali-G31 but weaker CPU)
+  BatleXP G350, GKD Pixel 2
+  Expect low frame rate. Use Graphics preset Low/Classic and 3D resolution 50%.
+
+UNCERTAIN (different chips / firmware, Weston mode may need changing)
+  Anbernic RG Vita Pro (1280x720, big screen - set 3D resolution 50-70%)
+  TrimUI Brick, Brick Pro, Smart Pro (Allwinner A133P, PowerVR GPU; 1024x768 / 1280x720)
+  If the screen stays black, open log.txt and try the other lines in abyssal/weston_mode.txt.
+  If the log still shows an EGL error, this port cannot run on that device yet.
+
+CONTROLS
+  Default layout "dpad" works on every model. If your device has two analog sticks you can try
+  profile "sticks" (right stick = steer). Edit abyssal/profile.txt, change the first line.
+  muOS lists the RG34XX SP and RG35XX PRO/H, RG40XX H, RGCUBEXX, Vita Pro as two-stick devices.
+
+SEND ME YOUR RESULT
+  Device name + firmware + the file abyssal/log.txt + what you saw. That is how this list improves.

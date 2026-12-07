@@ -1,0 +1,25 @@
+COPY-PASTE FIELDS FOR GITHUB
+============================
+Repository name:  abyssal-portmaster
+
+Description (About box, "Edit repository details" gear icon on the repo page):
+  PortMaster launcher for the Abyssal engine (Deep 3D: Submarine Odyssey) on Anbernic H700, RK3326 and TrimUI handhelds. Bring your own game. Experimental.
+
+Website: https://github.com/TheWWWorm/abyssal
+
+Topics (type each, press Enter):
+  portmaster  anbernic  rg34xx-sp  rg35xx  muos  godot  retro-handheld  handheld-gaming  deep-3d  j2me  game-port  linux-handheld
+
+Tick: Releases.  Untick: Packages (unused).  Visibility: Public.
+
+First commit message:
+  Initial release: PortMaster launcher for Abyssal (RG34XX SP tested)
+
+Release v0.1.1:
+  Tag: v0.1.1     Target: main
+  Title: v0.1.1 - credits, Weston fix, device profiles (pre-release)
+  Notes: paste RELEASE_NOTES_v0.1.1.md
+  Attach: Abyssal-PortMaster.zip
+  Tick "Set as a pre-release".
+
+Issues: enable. The device-report form is already in .github/ISSUE_TEMPLATE.

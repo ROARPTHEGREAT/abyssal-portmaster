@@ -1,0 +1,5 @@
+dpad
+# Only the first line that does not start with # is used. Choose ONE:
+#   dpad    works on every device (D-pad steers). Default.
+#   sticks  for devices with two analog sticks: right stick steers like a mouse.
+#   auto    uses "sticks" if your device reports two sticks, otherwise "dpad".
