@@ -16,9 +16,61 @@ Launcher files that let the **[Abyssal](https://github.com/TheWWWorm/abyssal)** 
 1. Download `Abyssal-PortMaster.zip` from the **Releases** page of this repo (v0.1.2 already includes the Abyssal 1.31.0 Linux ARM64 engine).
 2. Unzip and copy `Abyssal.sh`, `Abyssal Setup.sh`, `Abyssal Setup Native.sh`, and the `abyssal` folder into the same Ports folder as your other ports.
    - **Upgrading from v0.1.1 / Abyssal 1.30.0?** Delete the old `abyssal/abyssal.pck` and `abyssal/libabyssal_accel.linux.arm64.so` on your SD card! In v1.31.0 the `.pck` is embedded inside `abyssal.arm64`. Keep your `abyssal/conf/` saves and `abyssal/pack/deep.abyss`.
-3. On a PC, convert your own JAR using the matching PC release from <https://github.com/TheWWWorm/abyssal/releases>, then copy `deep.abyss` into `abyssal/pack/`.
-   Full beginner steps are in [`port/README_FIRST.txt`](port/README_FIRST.txt).
-4. Run **Abyssal Setup** (or **Abyssal Setup Native**) once, then play with **Abyssal**.
+3. Follow the step-by-step **`deep.abyss` guide** below (also in [`port/README_FIRST.txt`](port/README_FIRST.txt)).
+
+## How to create & import `deep.abyss` (beginner step-by-step)
+
+Because this port does **not** include copyrighted game files, you need to convert your own legally obtained copy of **Deep 3D: Submarine Odyssey (`.jar`)** (Sony Ericsson `1.0.8` recommended) into a `deep.abyss` file once on a PC, then import it on your handheld.
+
+### Part 1 — Convert your `.jar` into `deep.abyss` (on a PC, one time)
+
+**Windows (easiest — no software to install):**
+1. Download `abyssal-engine-1.31.0-windows.zip` from <https://github.com/TheWWWorm/abyssal/releases> and **extract** it (for example, to your Desktop).
+2. Open the extracted `AbyssalEngine` folder.
+3. Copy your own *Deep 3D* `.jar` file into that `AbyssalEngine` folder and **rename it to `DEEP.jar`** (no spaces).
+4. Inside that folder, hold **Shift + Right-click** on an empty space → select **Open PowerShell window here** (or **Open in Terminal**).
+5. Copy & paste this one line and press **Enter**:
+   ```powershell
+   .\importer\bin\windows\node.exe .\importer\import.js .\DEEP.jar .\deep.abyss
+   ```
+6. Wait 30–60 seconds until the window finishes and prints `.\deep.abyss`. You will now see a new **`deep.abyss`** file inside that folder.
+
+<details>
+<summary>Linux / macOS one-liner</summary>
+
+- **Linux x86-64** (extract `abyssal-engine-1.31.0-linux.tar.gz`, put `DEEP.jar` inside `AbyssalEngine/`):
+  ```bash
+  ./importer/bin/linux/node ./importer/import.js ./DEEP.jar ./deep.abyss
+  ```
+- **macOS (Apple Silicon)** (extract `abyssal-engine-1.31.0-macos.zip`, put `DEEP.jar` next to `Abyssal.app`):
+  ```bash
+  ./Abyssal.app/Contents/Resources/importer/bin/macos-arm64/node ./Abyssal.app/Contents/Resources/importer/import.js ./DEEP.jar ./deep.abyss
+  ```
+</details>
+
+*(Converting directly on the handheld from a `.jar` is slow and can crash on 1 GB RAM devices — doing Part 1 on a PC avoids that.)*
+
+### Part 2 — Copy `deep.abyss` onto your handheld SD card
+
+Put your `deep.abyss` file into the **`abyssal/pack/`** folder on your SD card:
+- **Anbernic Stock OS MOD (cbepx-me):** `Roms/PORTS/abyssal/pack/deep.abyss` *(same Ports folder where `Abyssal.sh` is)*
+- **muOS:** `[SD]/ports/abyssal/pack/deep.abyss`
+- **Knulli:** `roms/ports/abyssal/pack/deep.abyss`
+
+### Part 3 — Import `deep.abyss` on your handheld (one time)
+
+1. Put the SD card back in your handheld and boot up.
+2. Go to **Ports** and launch **Abyssal Setup** *(or **Abyssal Setup Native**)*.
+   - Controls in **Abyssal Setup**: **D-pad** = move cursor, **A** = select / Enter, **B** = back / Esc.
+3. On the title screen, select **`Choose JAR / content pack…`** and press **A**.
+4. The file browser opens inside `abyssal/`. Highlight the **`pack`** folder and press **A** to open it.
+5. Highlight **`deep.abyss`** and press **A**.
+6. Wait for **`Installing local content…`** to finish (usually 10–30 seconds — do not power off).
+7. Once the game loads to the main menu, go to **Settings** and set:
+   - **Controls → Steering → Left/right keys and stick = `Always turn`** *(important for D-pad play)*
+   - **Graphics → Preset = `Classic`** (or `Low`) and **Engine trails = `Off`** *(best FPS on H700/RK3326)*
+   - **Audio → Dialogue volume** *(adjust or set to `0%` to mute the bundled English voices)*
+8. Quit (**Select + Start** or via menu). From now on, launch **Abyssal** directly to play — you never need to import `deep.abyss` again!
 
 ## Requirements
 - 64-bit ARM handheld with PortMaster installed and working
@@ -62,5 +114,8 @@ Tested a device? Open an issue with: device name, firmware, `abyssal/log.txt`, a
 
 More detail in [CREDITS.md](CREDITS.md).
 
-## Legal
-Not affiliated with Anbernic, PortMaster, Fishlabs, or the Abyssal author. No game content is distributed here.
+## Copyright & Legal Disclaimer
+- **Original Game:** *Deep 3D: Submarine Odyssey* (and all original game assets, text, graphics, models, and audio) is © **Fishlabs** (Deep Silver FISHLABS / PLAION). All rights belong to their respective owners.
+- **No Copyrighted Game Data Included:** This repository and its releases contain **only** PortMaster launcher scripts, controller mappings, documentation, and (in GitHub Release packages starting with v0.1.2) the open-source **Abyssal** engine runtime. **No original `.jar` files and no converted `.abyss` content packs are included, hosted, or linked here.**
+- **Bring Your Own Game (BYOG):** You must legally obtain and supply your own copy of *Deep 3D: Submarine Odyssey* (`.jar`) to generate a private `deep.abyss` pack for personal use. Do not share or redistribute your `.jar` or converted `.abyss` files.
+- **Third-Party Software:** The Abyssal engine by [TheWWWorm](https://github.com/TheWWWorm/abyssal) is licensed under the Apache License 2.0 (see `abyssal/LICENSE.md`, `abyssal/GODOT_LICENSES.txt`, and `abyssal/THIRD_PARTY_NOTICES.md`). Launcher scripts and documentation in this repository are licensed under the MIT License. Not affiliated with Fishlabs, Anbernic, PortMaster, or TheWWWorm.

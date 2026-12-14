@@ -43,26 +43,47 @@ STEP 1 - Put this package on the SD card
    (On some muOS setups: /mnt/mmc/ROMS/Ports and /mnt/mmc/ports. Use the SD where your other ports are.)
  Knulli: .sh files -> roms/ports/ ,  folder abyssal -> roms/ports/abyssal
 
-STEP 2 - Make the game pack (on PC, one time)
- Download the matching PC release (Windows/Linux/Mac) from
- https://github.com/TheWWWorm/abyssal/releases, unzip it, then run:
-   Windows PowerShell:  .\importer\bin\windows\node.exe .\importer\import.js "C:\path\DEEP.jar" "C:\path\deep.abyss"
-   Linux x86-64:        ./importer/bin/linux/node importer/import.js "/path/DEEP.jar" "/path/deep.abyss"
- Copy deep.abyss into  ports/abyssal/pack/  (or copy the .jar there and let the device convert; slow, may crash).
- Never share the .jar or .abyss with anyone.
+STEP 2 - Convert your .jar into deep.abyss (on a PC, one time)
+ Windows (easiest - no software to install):
+  1. Download abyssal-engine-1.31.0-windows.zip from:
+       https://github.com/TheWWWorm/abyssal/releases
+     and extract it (e.g. to your Desktop).
+  2. Open the extracted "AbyssalEngine" folder.
+  3. Copy your own DEEP 3D .jar file into that folder and rename it to:  DEEP.jar  (no spaces).
+  4. Hold Shift + Right-click on empty space inside that folder -> "Open PowerShell window here"
+     (or "Open in Terminal").
+  5. Copy & paste this one line and press Enter:
+       .\importer\bin\windows\node.exe .\importer\import.js .\DEEP.jar .\deep.abyss
+  6. Wait 30-60 seconds until it finishes and prints ".\deep.abyss".
+     You now have a "deep.abyss" file right inside that folder!
 
-STEP 3 - First run (setup)
- Boot the handheld -> Ports -> "Abyssal Setup" (or "Abyssal Setup Native", which now has
- improved D-pad dropdowns, chart navigation, and radio text scrolling in Abyssal 1.31.0).
- In "Abyssal Setup" the D-pad = arrows, A = Enter, B = Esc.
- - Choose your pack/JAR when asked (browse to ports/abyssal/pack). Wait until import finishes. Do not power off.
- - Recommended settings for H700 / RK3326 handhelds:
-     Controls -> Steering -> "Left/right keys and stick" = Always turn   (IMPORTANT)
-     Graphics -> Preset = Classic or Low
-     Graphics -> Engine trails = Off (recommended for FPS in 1.31.0)
-     Display  -> Resolution lower (e.g. 480p) if slow; Show FPS on to check.
-     Audio    -> Dialogue volume: 615 English voiced lines play by default; set to 0% to mute.
- Quit via pause menu, or Select+Start.
+ Linux x86-64:
+   ./importer/bin/linux/node ./importer/import.js ./DEEP.jar ./deep.abyss
+ macOS (Apple Silicon):
+   ./Abyssal.app/Contents/Resources/importer/bin/macos-arm64/node ./Abyssal.app/Contents/Resources/importer/import.js ./DEEP.jar ./deep.abyss
+
+ Copy deep.abyss into your handheld SD card's  abyssal/pack/  folder:
+   - Anbernic Stock OS MOD:  Roms/PORTS/abyssal/pack/deep.abyss
+   - muOS:                   [SD]/ports/abyssal/pack/deep.abyss
+   - Knulli:                 roms/ports/abyssal/pack/deep.abyss
+ (Converting directly on the handheld from a .jar is slow and can crash on 1 GB RAM devices.)
+ Never share or redistribute your .jar or deep.abyss file.
+
+STEP 3 - Import deep.abyss on your handheld (one time)
+ 1. Boot the handheld -> Ports -> launch "Abyssal Setup" (or "Abyssal Setup Native", which
+    has improved D-pad dropdowns, chart navigation, and radio text scrolling in 1.31.0).
+    In "Abyssal Setup": D-pad = arrows, A = Enter / select, B = Esc / back.
+ 2. On the title screen, select "Choose JAR / content pack..." and press A.
+ 3. The file browser opens inside abyssal/. Highlight the "pack" folder and press A.
+ 4. Highlight "deep.abyss" and press A.
+ 5. Wait 10-30 seconds for "Installing local content..." to finish. Do not power off.
+ 6. Once the main menu appears, open Settings and set:
+      Controls -> Steering -> "Left/right keys and stick" = Always turn   (IMPORTANT)
+      Graphics -> Preset = Classic or Low
+      Graphics -> Engine trails = Off (recommended for FPS in 1.31.0)
+      Display  -> Resolution lower (e.g. 480p) if slow; Show FPS on to check.
+      Audio    -> Dialogue volume: 615 English voiced lines play by default; set to 0% to mute.
+ 7. Quit via pause menu, or Select+Start. Next time just launch "Abyssal" directly!
 
 STEP 4 - Play
  Ports -> "Abyssal"  (flight layout)
@@ -94,6 +115,16 @@ TROUBLESHOOTING
  - Slow: Graphics preset Classic, Engine trails Off, 3D resolution 50-70%.
  - Game quits when you import: out of RAM. Make the .abyss pack on the PC (step 2).
 
+
+COPYRIGHT & LEGAL DISCLAIMER
+ - Deep 3D: Submarine Odyssey (and all original game assets, text, graphics, models, and audio)
+   is copyright Fishlabs (Deep Silver FISHLABS / PLAION). All rights belong to their respective owners.
+ - NO copyrighted game data (.jar or converted .abyss packs) is included, hosted, or linked here.
+ - Bring Your Own Game (BYOG): you must legally obtain and supply your own copy of the game .jar
+   to generate a private deep.abyss pack for personal use. Do not share or redistribute it.
+ - The Abyssal engine by TheWWWorm is licensed under Apache-2.0 (see abyssal/LICENSE.md and
+   abyssal/THIRD_PARTY_NOTICES.md). Launcher scripts and docs here are MIT-licensed.
+ - Not affiliated with Fishlabs, Anbernic, PortMaster, or TheWWWorm.
 
 CREDITS
  Port by ROARPTHEGREAT - https://github.com/ROARPTHEGREAT
