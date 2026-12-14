@@ -1,67 +1,86 @@
 ABYSSAL (DEEP 3D) - PortMaster package for H700 / RK3326 / TrimUI handhelds
-(see DEVICES.txt for which devices are expected to work)
+Engine version: Abyssal 1.31.0 (Godot 4.8 + bundled English dialogue)
+(see DEVICES.txt for which devices & firmwares are expected to work)
 =============================================================
-STATUS: community / UNTESTED. I could not run it on a real RG34XXSP.
-The engine author says PortMaster handhelds are not verified yet.
-Expect to maybe need small fixes. Check abyssal/log.txt if it fails.
+STATUS: community / experimental. Confirmed working on Anbernic RG34XX SP
+(Stock OS MOD + PortMaster). Other devices are untested predictions.
+Check abyssal/log.txt if it fails.
 
 YOU NEED
- 1. RG34XXSP running muOS (or Knulli), with PortMaster installed.
- 2. Wi-Fi on the device ONCE (PortMaster downloads "Weston" runtime).
+ 1. A 64-bit ARM handheld with PortMaster and glibc >= 2.34 (H700 StockOS MOD, muOS, Knulli).
+    (Older glibc CFWs like RK3326 ArkOS or TrimUI Stock/CrossMix need upstream Abyssal 1.30.0;
+     see DEVICES.txt.)
+ 2. Wi-Fi on the device ONCE (PortMaster downloads the "weston_pkg_0.2" runtime).
  3. Your OWN copy of the game: DEEP 3D Submarine Odyssey .jar (Sony Ericsson 1.0.8 is best).
- 4. The engine ARM64 download:
-    https://github.com/TheWWWorm/abyssal/releases  ->  file ending  -linux-arm64.tar.gz
- 5. A PC to prepare the game pack (the handheld is slow/low on RAM for converting).
+    No game JAR or converted .abyss pack is included in this package.
+ 4. A PC to prepare the deep.abyss pack (the handheld is slow/low on RAM for converting).
+    (The Abyssal 1.31.0 Linux ARM64 engine is ALREADY bundled inside the GitHub Release zip!
+     If you downloaded raw source from GitHub instead, get abyssal-engine-1.31.0-linux-arm64.tar.gz
+     from https://github.com/TheWWWorm/abyssal/releases and copy AbyssalEngine/* into ports/abyssal/.)
 
 ANBERNIC STOCK OS MOD (cbepx-me) USERS - READ THIS FIRST
  - Your firmware must be StockOS MOD v3.9.8 or newer (PortMaster patch included), and
    PortMaster must be installed and opened once (Wi-Fi on).
  - Look at how an existing port is stored on your game card (TF2): the "xxx.sh" file and the
    game's folder sit side by side in the same Ports folder (often Roms/PORTS).
-   Put "Abyssal.sh", "Abyssal Setup.sh" and the "abyssal" folder in THAT same place.
+   Put "Abyssal.sh", "Abyssal Setup.sh", "Abyssal Setup Native.sh" and the "abyssal" folder
+   in THAT same place.
    The launchers find the "abyssal" folder next to themselves, so any location works.
  - Refresh the game list (or reboot) so "Abyssal" shows under Ports.
 
+UPGRADING FROM v0.1.1 / ABYSSAL 1.30.0 - IMPORTANT!
+ - DELETE these two old files from your SD card if present:
+     ports/abyssal/abyssal.pck
+     ports/abyssal/libabyssal_accel.linux.arm64.so
+   In Abyssal 1.31.0, the .pck is embedded inside abyssal.arm64. Leaving an old abyssal.pck
+   beside abyssal.arm64 makes Godot load old 1.30.0 data or crash.
+ - KEEP your existing ports/abyssal/conf/ (saves) and ports/abyssal/pack/deep.abyss -
+   existing saves and converted packs remain 100% compatible!
+
 STEP 1 - Put this package on the SD card
- muOS:   copy  "Abyssal.sh" and "Abyssal Setup.sh"  ->  [SD]/ROMS/Ports/
-         copy folder  "abyssal"                       ->  [SD]/ports/
+ muOS:   copy "Abyssal.sh", "Abyssal Setup.sh", "Abyssal Setup Native.sh" -> [SD]/ROMS/Ports/
+         copy folder "abyssal"                                             -> [SD]/ports/
    (On some muOS setups: /mnt/mmc/ROMS/Ports and /mnt/mmc/ports. Use the SD where your other ports are.)
  Knulli: .sh files -> roms/ports/ ,  folder abyssal -> roms/ports/abyssal
 
-STEP 2 - Add the engine (on PC)
- Unpack the -linux-arm64.tar.gz. Open the AbyssalEngine folder.
- Copy EVERYTHING inside it (abyssal.arm64, .pck if present, importer folder, etc.)
- into  ports/abyssal/   so that  ports/abyssal/abyssal.arm64  exists.
-
-STEP 3 - Make the game pack (on PC, one time)
- Use the PC package of the same release (Windows/Linux/Mac), unzip it, then run:
+STEP 2 - Make the game pack (on PC, one time)
+ Download the matching PC release (Windows/Linux/Mac) from
+ https://github.com/TheWWWorm/abyssal/releases, unzip it, then run:
    Windows PowerShell:  .\importer\bin\windows\node.exe .\importer\import.js "C:\path\DEEP.jar" "C:\path\deep.abyss"
    Linux x86-64:        ./importer/bin/linux/node importer/import.js "/path/DEEP.jar" "/path/deep.abyss"
- Copy deep.abyss into  ports/abyssal/pack/   (or copy the .jar there instead and let the device convert; slow, may crash).
+ Copy deep.abyss into  ports/abyssal/pack/  (or copy the .jar there and let the device convert; slow, may crash).
  Never share the .jar or .abyss with anyone.
 
-STEP 4 - First run (setup)
- Boot the handheld -> Ports -> "Abyssal Setup".
- In this mode the D-pad = arrows, A = Enter, B = Esc.
+STEP 3 - First run (setup)
+ Boot the handheld -> Ports -> "Abyssal Setup" (or "Abyssal Setup Native", which now has
+ improved D-pad dropdowns, chart navigation, and radio text scrolling in Abyssal 1.31.0).
+ In "Abyssal Setup" the D-pad = arrows, A = Enter, B = Esc.
  - Choose your pack/JAR when asked (browse to ports/abyssal/pack). Wait until import finishes. Do not power off.
- - Settings:
-     Controls -> Steering -> "Left/right keys and stick"  = Always turn   (IMPORTANT)
+ - Recommended settings for H700 / RK3326 handhelds:
+     Controls -> Steering -> "Left/right keys and stick" = Always turn   (IMPORTANT)
      Graphics -> Preset = Classic or Low
-     Display  -> Resolution lower (e.g. 480p) if it is slow; Show FPS on to check.
+     Graphics -> Engine trails = Off (recommended for FPS in 1.31.0)
+     Display  -> Resolution lower (e.g. 480p) if slow; Show FPS on to check.
+     Audio    -> Dialogue volume: 615 English voiced lines play by default; set to 0% to mute.
  Quit via pause menu, or Select+Start.
 
-STEP 5 - Play
+STEP 4 - Play
  Ports -> "Abyssal"  (flight layout)
    D-pad Up/Down  pitch      D-pad Left/Right  turn
    A fire / select           B pause / back
    X switch weapon           Y dock / gate
    L1 slower  R1 faster      L2 boost   R2 autopilot to objective
    Start map                 Select+Start quit
- If a menu needs left/right sliders, quit and open "Abyssal Setup" instead.
+ If a menu needs left/right sliders, quit and open "Abyssal Setup" or "Abyssal Setup Native" instead.
 
 TROUBLESHOOTING
- - Menu selection moves too fast: try "Abyssal Setup Native" (game reads the pad directly).
-   If nothing responds there, go back to "Abyssal Setup" and tap the D-pad briefly instead of holding it.
+ - Still shows 1.30.0 or crashes right after updating: delete leftover ports/abyssal/abyssal.pck
+   (and libabyssal_accel.linux.arm64.so) from your SD card.
+ - "GLIBC_2.34 not found" in abyssal/log.txt: your firmware's glibc is older than 2.34
+   (common on RK3326 ArkOS [2.30] and TrimUI Stock/CrossMix [2.33]). Switch to a glibc 2.34+
+   CFW (Knulli / muOS / ROCKNIX) or replace abyssal/abyssal.arm64 with upstream Abyssal 1.30.0.
+ - Menu selection moves too fast: try "Abyssal Setup Native" (game reads the pad directly;
+   improved in 1.31.0). If nothing responds, use "Abyssal Setup" and tap the D-pad briefly.
  - "Can't get a valid initial EGL display" / "video drivers do not support OpenGL ES 3.0":
    edit abyssal/weston_mode.txt (any text editor on PC). Put another mode on the FIRST line.
    Options are listed inside that file. Try them one by one.
@@ -72,8 +91,8 @@ TROUBLESHOOTING
      * change  "drm gl kiosk system"  to  "drm gl kiosk"
  - Weston error: connect Wi-Fi, open PortMaster, install runtime "weston_pkg_0.2", try again.
  - Buttons act twice: the game is also seeing the gamepad. Tell me and I will add a workaround.
- - Slow: Graphics preset Classic, 3D resolution 50-70%.
- - Game quits when you import: out of RAM. Make the .abyss pack on the PC (step 3).
+ - Slow: Graphics preset Classic, Engine trails Off, 3D resolution 50-70%.
+ - Game quits when you import: out of RAM. Make the .abyss pack on the PC (step 2).
 
 
 CREDITS

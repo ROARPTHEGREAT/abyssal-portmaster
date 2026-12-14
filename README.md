@@ -7,23 +7,24 @@ Launcher files that let the **[Abyssal](https://github.com/TheWWWorm/abyssal)** 
 > **Status: experimental.** Confirmed running on an Anbernic **RG34XX SP** (Stock OS MOD with PortMaster).
 > Other devices are predictions. See [`port/DEVICES.txt`](port/DEVICES.txt).
 
-## What is NOT in this repo
-- The Abyssal engine binary (download the `linux-arm64` release from the engine's releases page)
-- The game itself. You must supply **your own legally obtained JAR**
-- Any converted `.abyss` pack. Never upload or share these
+## What is NOT in this repo (or release ZIP)
+- **No game files:** You must supply **your own legally obtained DEEP 3D JAR**.
+- **No converted `.abyss` packs:** Never upload or share these.
+- **Git source vs. GitHub Release ZIP:** The engine binary (`abyssal.arm64`) and `importer/` are excluded from Git (exceed GitHub's 100 MB per-file limit), but starting in **v0.1.2** the **GitHub Release `Abyssal-PortMaster.zip`** bundles the open-source **Abyssal 1.31.0 (Linux ARM64)** engine for one-step installation.
 
 ## Quick install (for players)
-1. Download `Abyssal-PortMaster.zip` from the **Releases** page of this repo.
-2. Unzip. Copy `Abyssal.sh`, `Abyssal Setup.sh`, `Abyssal Setup Native.sh` and the `abyssal` folder
-   into the same Ports folder as your other ports.
-3. Download the engine's `...-linux-arm64.tar.gz` from <https://github.com/TheWWWorm/abyssal/releases>
-   and copy everything inside `AbyssalEngine` into `abyssal/` (so `abyssal/abyssal.arm64` exists).
-4. On a PC, convert your JAR with the engine's importer, then put `deep.abyss` in `abyssal/pack/`.
+1. Download `Abyssal-PortMaster.zip` from the **Releases** page of this repo (v0.1.2 already includes the Abyssal 1.31.0 Linux ARM64 engine).
+2. Unzip and copy `Abyssal.sh`, `Abyssal Setup.sh`, `Abyssal Setup Native.sh`, and the `abyssal` folder into the same Ports folder as your other ports.
+   - **Upgrading from v0.1.1 / Abyssal 1.30.0?** Delete the old `abyssal/abyssal.pck` and `abyssal/libabyssal_accel.linux.arm64.so` on your SD card! In v1.31.0 the `.pck` is embedded inside `abyssal.arm64`. Keep your `abyssal/conf/` saves and `abyssal/pack/deep.abyss`.
+3. On a PC, convert your own JAR using the matching PC release from <https://github.com/TheWWWorm/abyssal/releases>, then copy `deep.abyss` into `abyssal/pack/`.
    Full beginner steps are in [`port/README_FIRST.txt`](port/README_FIRST.txt).
-5. Run **Abyssal Setup** once, then play with **Abyssal**.
+4. Run **Abyssal Setup** (or **Abyssal Setup Native**) once, then play with **Abyssal**.
 
 ## Requirements
 - 64-bit ARM handheld with PortMaster installed and working
+- **`glibc >= 2.34`** for Abyssal 1.31.0 (Godot 4.8):
+  - **Compatible:** Anbernic H700 (Stock OS MOD `glibc 2.35`, muOS, Knulli).
+  - **Older glibc CFWs:** RK3326 ArkOS (`glibc 2.30`) and TrimUI Stock OS / CrossMix / NextUI (`glibc 2.33`) will hit `GLIBC_2.34 not found` — use a `glibc >= 2.34` CFW (Knulli / muOS / ROCKNIX) or replace `abyssal/abyssal.arm64` with upstream **Abyssal 1.30.0** (`glibc 2.28`).
 - Weston runtime `weston_pkg_0.2` (PortMaster downloads it automatically with Wi-Fi)
 - OpenGL ES 3 GPU, about 1 GB RAM
 
