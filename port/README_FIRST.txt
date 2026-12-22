@@ -1,5 +1,5 @@
 ABYSSAL (DEEP 3D) - PortMaster package for H700 / RK3326 / TrimUI handhelds
-Engine version: Abyssal 1.31.0 (Godot 4.8 + bundled English dialogue)
+Engine version: Abyssal 1.33.0 (Godot 4.8 + 3D cockpits + 655 English voice clips)
 (see DEVICES.txt for which devices & firmwares are expected to work)
 =============================================================
 STATUS: community / experimental. Confirmed working on Anbernic RG34XX SP
@@ -14,8 +14,8 @@ YOU NEED
  3. Your OWN copy of the game: DEEP 3D Submarine Odyssey .jar (Sony Ericsson 1.0.8 is best).
     No game JAR or converted .abyss pack is included in this package.
  4. A PC to prepare the deep.abyss pack (the handheld is slow/low on RAM for converting).
-    (The Abyssal 1.31.0 Linux ARM64 engine is ALREADY bundled inside the GitHub Release zip!
-     If you downloaded raw source from GitHub instead, get abyssal-engine-1.31.0-linux-arm64.tar.gz
+    (The Abyssal 1.33.0 Linux ARM64 engine is ALREADY bundled inside the GitHub Release zip!
+     If you downloaded raw source from GitHub instead, get abyssal-engine-1.33.0-linux-arm64.tar.gz
      from https://github.com/TheWWWorm/abyssal/releases and copy AbyssalEngine/* into ports/abyssal/.)
 
 ANBERNIC STOCK OS MOD (cbepx-me) USERS - READ THIS FIRST
@@ -28,11 +28,12 @@ ANBERNIC STOCK OS MOD (cbepx-me) USERS - READ THIS FIRST
    The launchers find the "abyssal" folder next to themselves, so any location works.
  - Refresh the game list (or reboot) so "Abyssal" shows under Ports.
 
-UPGRADING FROM v0.1.1 / ABYSSAL 1.30.0 - IMPORTANT!
- - DELETE these two old files from your SD card if present:
+UPGRADING FROM v0.1.2 (1.31.0) OR v0.1.1 (1.30.0) - IMPORTANT!
+ - Upgrading from v0.1.2 (Abyssal 1.31.0): just copy the new files over ports/abyssal/.
+ - Upgrading from v0.1.1 (Abyssal 1.30.0): DELETE these two old files from your SD card if present:
      ports/abyssal/abyssal.pck
      ports/abyssal/libabyssal_accel.linux.arm64.so
-   In Abyssal 1.31.0, the .pck is embedded inside abyssal.arm64. Leaving an old abyssal.pck
+   Since Abyssal 1.31.0, the .pck is embedded inside abyssal.arm64. Leaving an old abyssal.pck
    beside abyssal.arm64 makes Godot load old 1.30.0 data or crash.
  - KEEP your existing ports/abyssal/conf/ (saves) and ports/abyssal/pack/deep.abyss -
    existing saves and converted packs remain 100% compatible!
@@ -45,7 +46,7 @@ STEP 1 - Put this package on the SD card
 
 STEP 2 - Convert your .jar into deep.abyss (on a PC, one time)
  Windows (easiest - no software to install):
-  1. Download abyssal-engine-1.31.0-windows.zip from:
+  1. Download abyssal-engine-1.33.0-windows.zip from:
        https://github.com/TheWWWorm/abyssal/releases
      and extract it (e.g. to your Desktop).
   2. Open the extracted "AbyssalEngine" folder.
@@ -80,9 +81,9 @@ STEP 3 - Import deep.abyss on your handheld (one time)
  6. Once the main menu appears, open Settings and set:
       Controls -> Steering -> "Left/right keys and stick" = Always turn   (IMPORTANT)
       Graphics -> Preset = Classic or Low
-      Graphics -> Engine trails = Off (recommended for FPS in 1.31.0)
+      Graphics -> Engine trails = Off (recommended for FPS in 1.31.0+)
       Display  -> Resolution lower (e.g. 480p) if slow; Show FPS on to check.
-      Audio    -> Dialogue volume: 615 English voiced lines play by default; set to 0% to mute.
+      Audio    -> Dialogue volume: 655 English voice lines + M.A.I. flight commentary play by default; set to 0% to mute.
  7. Quit via pause menu, or Select+Start. Next time just launch "Abyssal" directly!
 
 STEP 4 - Play
@@ -92,6 +93,8 @@ STEP 4 - Play
    X switch weapon           Y dock / gate
    L1 slower  R1 faster      L2 boost   R2 autopilot to objective
    Start map                 Select+Start quit
+ 3D Cockpit view (new in 1.33.0): choose Cockpit in the Pause menu -> Camera
+ (or press D-pad Left = C in the "sticks" profile). Use Chase view if FPS dips.
  If a menu needs left/right sliders, quit and open "Abyssal Setup" or "Abyssal Setup Native" instead.
 
 TROUBLESHOOTING

@@ -1,10 +1,10 @@
 DEVICE COMPATIBILITY - read before installing
 =============================================
 Honest status: only ONE device (RG34XX SP, Stock OS MOD) has been tested by a real person
-(tested on Abyssal 1.30.0; v0.1.2 updates the bundled engine to Abyssal 1.31.0 / Godot 4.8).
+(tested on Abyssal 1.30.0; v0.1.3 updates the bundled engine to Abyssal 1.33.0 / Godot 4.8).
 The rest are predictions based on the chip, firmware glibc, and PortMaster support.
 
-Needs: 64-bit ARM, glibc >= 2.34 (for Abyssal 1.31.0 / Godot 4.8), PortMaster working on the
+Needs: 64-bit ARM, glibc >= 2.34 (for Abyssal 1.31.0+ / 1.33.0 / Godot 4.8), PortMaster working on the
 device, Weston runtime (weston_pkg_0.2), OpenGL ES 3 GPU, ~1 GB RAM.
 
 LIKELY TO WORK (same chip as the tested one: Allwinner H700, Mali-G31, 1 GB)
@@ -15,12 +15,13 @@ LIKELY TO WORK (same chip as the tested one: Allwinner H700, Mali-G31, 1 GB)
   RGCUBEXX is square: Settings -> Display -> Aspect ratio -> 4:3 or 16:9.
   Models with no L2/R2 (35XX SP, RG SP, 28XX H and others): you lose Boost/Autopilot/Time keys.
   Everything else is reachable. Flying, firing, docking, map all work.
-  Performance tip for 1.31.0: turn Graphics -> Engine trails = Off if FPS dips (v1.31.0
-  omits the compiled C accel helper library and falls back to GDScript).
+  Performance tip for 1.33.0: turn Graphics -> Engine trails = Off if FPS dips (v1.31.0+
+  omits the compiled C accel helper library and falls back to GDScript). The new 3D cockpit
+  view uses extra shaders + an offscreen HUD viewport, so use Chase view if cockpit FPS drops.
 
 MIGHT WORK, SLOWER - CFW GLIBC WARNING (Rockchip RK3326, Mali-G31, weaker CPU)
   BatleXP G350, GKD Pixel 2 (and other RK3326 handhelds)
-  IMPORTANT: ArkOS uses glibc 2.30, which CANNOT run Abyssal 1.31.0 (fails with
+  IMPORTANT: ArkOS uses glibc 2.30, which CANNOT run Abyssal 1.31.0+ / 1.33.0 (fails with
   "GLIBC_2.34 not found"). Either use a glibc 2.34+ CFW (Knulli / ROCKNIX / muOS),
   or replace abyssal/abyssal.arm64 with upstream Abyssal 1.30.0 (needs glibc 2.28).
   Expect low frame rate. Use Graphics preset Low/Classic, Engine trails Off, and 3D resolution 50%.
@@ -29,7 +30,7 @@ UNCERTAIN - CFW GLIBC & WESTON WARNING (different chips / firmware)
   Anbernic RG Vita Pro (1280x720, big screen - set 3D resolution 50-70%)
   TrimUI Brick, Brick Pro, Smart Pro (Allwinner A133P, PowerVR GPU; 1024x768 / 1280x720)
   IMPORTANT for TrimUI: Stock OS, CrossMix, and NextUI use glibc 2.33, which CANNOT run
-  Abyssal 1.31.0 ("GLIBC_2.34 not found"). Use Knulli/muOS (glibc 2.34+) or upstream
+  Abyssal 1.31.0+ / 1.33.0 ("GLIBC_2.34 not found"). Use Knulli/muOS (glibc 2.34+) or upstream
   Abyssal 1.30.0.
   If the screen stays black, open log.txt and try the other lines in abyssal/weston_mode.txt.
   If the log still shows an EGL error, this port cannot run on that device yet.

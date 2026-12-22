@@ -13,7 +13,7 @@
     "porter": [
       "ROARPTHEGREAT"
     ],
-    "desc": "Godot 4.8-based Abyssal 1.31.0 engine that plays your own copy of DEEP: Submarine Odyssey (J2ME). Bring your own JAR.",
+    "desc": "Godot 4.8-based Abyssal 1.33.0 engine (3D cockpits + 655 English voice clips) that plays your own copy of DEEP: Submarine Odyssey (J2ME). Bring your own JAR.",
     "inst": "Put your own deep.abyss (or DEEP .jar) in ports/abyssal/pack, then run Abyssal Setup once. If upgrading from 1.30.0, delete old ports/abyssal/abyssal.pck.",
     "genres": [
       "simulation",

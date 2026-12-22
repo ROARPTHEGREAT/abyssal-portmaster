@@ -10,12 +10,13 @@ Launcher files that let the **[Abyssal](https://github.com/TheWWWorm/abyssal)** 
 ## What is NOT in this repo (or release ZIP)
 - **No game files:** You must supply **your own legally obtained DEEP 3D JAR**.
 - **No converted `.abyss` packs:** Never upload or share these.
-- **Git source vs. GitHub Release ZIP:** The engine binary (`abyssal.arm64`) and `importer/` are excluded from Git (exceed GitHub's 100 MB per-file limit), but starting in **v0.1.2** the **GitHub Release `Abyssal-PortMaster.zip`** bundles the open-source **Abyssal 1.31.0 (Linux ARM64)** engine for one-step installation.
+- **Git source vs. GitHub Release ZIP:** The engine binary (`abyssal.arm64`) and `importer/` are excluded from Git (exceed GitHub's 100 MB per-file limit), but starting in **v0.1.2** the **GitHub Release `Abyssal-PortMaster.zip`** bundles the open-source **Abyssal 1.33.0 (Linux ARM64)** engine for one-step installation.
 
 ## Quick install (for players)
-1. Download `Abyssal-PortMaster.zip` from the **Releases** page of this repo (v0.1.2 already includes the Abyssal 1.31.0 Linux ARM64 engine).
+1. Download `Abyssal-PortMaster.zip` from the **Releases** page of this repo (v0.1.3 already includes the **Abyssal 1.33.0** Linux ARM64 engine with 3D cockpits and 655 English voice lines).
 2. Unzip and copy `Abyssal.sh`, `Abyssal Setup.sh`, `Abyssal Setup Native.sh`, and the `abyssal` folder into the same Ports folder as your other ports.
-   - **Upgrading from v0.1.1 / Abyssal 1.30.0?** Delete the old `abyssal/abyssal.pck` and `abyssal/libabyssal_accel.linux.arm64.so` on your SD card! In v1.31.0 the `.pck` is embedded inside `abyssal.arm64`. Keep your `abyssal/conf/` saves and `abyssal/pack/deep.abyss`.
+   - **Upgrading from v0.1.2 (Abyssal 1.31.0)?** Simply overwrite `abyssal/` with the new files — your `abyssal/conf/` saves and `abyssal/pack/deep.abyss` stay 100% compatible.
+   - **Upgrading from v0.1.1 (Abyssal 1.30.0)?** Also delete the old `abyssal/abyssal.pck` and `abyssal/libabyssal_accel.linux.arm64.so` on your SD card! Since v1.31.0 the `.pck` is embedded inside `abyssal.arm64`.
 3. Follow the step-by-step **`deep.abyss` guide** below (also in [`port/README_FIRST.txt`](port/README_FIRST.txt)).
 
 ## How to create & import `deep.abyss` (beginner step-by-step)
@@ -25,7 +26,7 @@ Because this port does **not** include copyrighted game files, you need to conve
 ### Part 1 — Convert your `.jar` into `deep.abyss` (on a PC, one time)
 
 **Windows (easiest — no software to install):**
-1. Download `abyssal-engine-1.31.0-windows.zip` from <https://github.com/TheWWWorm/abyssal/releases> and **extract** it (for example, to your Desktop).
+1. Download `abyssal-engine-1.33.0-windows.zip` from <https://github.com/TheWWWorm/abyssal/releases> and **extract** it (for example, to your Desktop).
 2. Open the extracted `AbyssalEngine` folder.
 3. Copy your own *Deep 3D* `.jar` file into that `AbyssalEngine` folder and **rename it to `DEEP.jar`** (no spaces).
 4. Inside that folder, hold **Shift + Right-click** on an empty space → select **Open PowerShell window here** (or **Open in Terminal**).
@@ -38,11 +39,11 @@ Because this port does **not** include copyrighted game files, you need to conve
 <details>
 <summary>Linux / macOS one-liner</summary>
 
-- **Linux x86-64** (extract `abyssal-engine-1.31.0-linux.tar.gz`, put `DEEP.jar` inside `AbyssalEngine/`):
+- **Linux x86-64** (extract `abyssal-engine-1.33.0-linux.tar.gz`, put `DEEP.jar` inside `AbyssalEngine/`):
   ```bash
   ./importer/bin/linux/node ./importer/import.js ./DEEP.jar ./deep.abyss
   ```
-- **macOS (Apple Silicon)** (extract `abyssal-engine-1.31.0-macos.zip`, put `DEEP.jar` next to `Abyssal.app`):
+- **macOS (Apple Silicon)** (extract `abyssal-engine-1.33.0-macos.zip`, put `DEEP.jar` next to `Abyssal.app`):
   ```bash
   ./Abyssal.app/Contents/Resources/importer/bin/macos-arm64/node ./Abyssal.app/Contents/Resources/importer/import.js ./DEEP.jar ./deep.abyss
   ```
@@ -69,12 +70,13 @@ Put your `deep.abyss` file into the **`abyssal/pack/`** folder on your SD card:
 7. Once the game loads to the main menu, go to **Settings** and set:
    - **Controls → Steering → Left/right keys and stick = `Always turn`** *(important for D-pad play)*
    - **Graphics → Preset = `Classic`** (or `Low`) and **Engine trails = `Off`** *(best FPS on H700/RK3326)*
-   - **Audio → Dialogue volume** *(adjust or set to `0%` to mute the bundled English voices)*
+   - **Audio → Dialogue volume** *(adjust or set to `0%` to mute the 655 bundled English voices & M.A.I. flight commentary)*
+   - **3D Cockpit view (new in 1.33.0):** Switch between Cockpit and Chase view in the **Pause menu → Camera** (or D-pad Left = `C` in the `sticks` profile). If 3D cockpit lowers FPS on your handheld, stay in Chase view.
 8. Quit (**Select + Start** or via menu). From now on, launch **Abyssal** directly to play — you never need to import `deep.abyss` again!
 
 ## Requirements
 - 64-bit ARM handheld with PortMaster installed and working
-- **`glibc >= 2.34`** for Abyssal 1.31.0 (Godot 4.8):
+- **`glibc >= 2.34`** for Abyssal 1.31.0+ / 1.33.0 (Godot 4.8):
   - **Compatible:** Anbernic H700 (Stock OS MOD `glibc 2.35`, muOS, Knulli).
   - **Older glibc CFWs:** RK3326 ArkOS (`glibc 2.30`) and TrimUI Stock OS / CrossMix / NextUI (`glibc 2.33`) will hit `GLIBC_2.34 not found` — use a `glibc >= 2.34` CFW (Knulli / muOS / ROCKNIX) or replace `abyssal/abyssal.arm64` with upstream **Abyssal 1.30.0** (`glibc 2.28`).
 - Weston runtime `weston_pkg_0.2` (PortMaster downloads it automatically with Wi-Fi)

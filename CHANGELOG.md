@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3 (pre-release)
+- Updated bundled engine to upstream **Abyssal 1.33.0** (Linux ARM64, stock Godot 4.8, embedded PCK).
+- **3D Cockpits** for all eleven submarines with hull-matched windows, interactive sticks/throttle, fishing progress display, and a dedicated M.A.I. CRT screen (accessible via **Pause menu -> Camera** or D-pad Left = `C` in `sticks` profile).
+- **655 bundled English voice clips** (up from 615): all 106 existing M.A.I. story/radio/tutorial lines re-recorded with a lighter radio effect, plus 40 new non-blocking in-flight M.A.I. warnings and reactions (low hull, radiation, pressure, full hold, combat, fishing, rescues, salvage).
+- Includes **Abyssal 1.31.1** fixes: wildlife outside stations after docking, harpoon/flight effects clearing on dock, smoother small-fish school turns, and updated voice cues.
+- Existing `abyssal/conf/` saves and `abyssal/pack/deep.abyss` remain 100% compatible (same `glibc >= 2.34` requirement as v0.1.2 / 1.31.0).
+
 ## v0.1.2 (pre-release)
 - Updated release package to bundle upstream **Abyssal 1.31.0** (Linux ARM64, stock Godot 4.8).
 - Includes 615 synthesized English character voice lines (embedded inside `abyssal.arm64`, with independent **Options -> Audio -> Dialogue volume** control), improved native gamepad navigation (D-pad dropdown wrapping, chart/station card controls, scrollable radio transmissions, equipment shop bumper tabs), and upstream catch-and-dock objective fix.
