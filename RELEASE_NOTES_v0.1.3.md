@@ -4,11 +4,18 @@ PortMaster package for the **[Abyssal](https://github.com/TheWWWorm/abyssal)** e
 
 **Tested:** Anbernic RG34XX SP (Stock OS MOD + PortMaster) on v1.30.0; v1.33.0 is updated and ready for hardware verification. **Other devices: untested predictions** (see `DEVICES.txt`).
 
-### What's new in v0.1.3 (Abyssal 1.33.0)
+### What's new in v0.1.3 (Abyssal 1.33.0 + 1.31.1)
+
+#### From [Abyssal 1.33.0](https://github.com/TheWWWorm/abyssal/releases/tag/v1.33.0)
 - **Pre-bundled Abyssal 1.33.0 Linux ARM64 engine** inside `Abyssal-PortMaster.zip` (stock Godot 4.8, embedded `.pck` — no separate engine download needed).
-- **3D Cockpits for all 11 submarines:** Hull-matched bridge windows, dedicated M.A.I. CRT display, animated throttle/stick, pitch lighting, and right-screen fishing progress. Switch to Cockpit view via **Pause menu → Camera** *(or D-pad Left = `C` in the `sticks` profile)*.
-- **655 bundled English voice clips** (up from 615): all 106 existing M.A.I. story/radio/tutorial lines re-recorded with a lighter radio effect, plus **40 new non-blocking in-flight M.A.I. warnings & reactions** (low hull, radiation, excessive pressure, full hold, combat, fishing, rescues, salvage, and cruising remarks). Adjust or mute under **Options → Audio → Dialogue volume**.
-- **Includes Abyssal 1.31.1 fixes:** wildlife swims outside stations after docking, harpoons/flight effects clear on dock, small fish schools turn smoothly, and improved voice cues.
+- **3D Cockpits for all 11 submarines:** Hull-matched bridge windows, dedicated M.A.I. CRT display (showing her portrait from your imported game, matching gray/blue rippled CRT screens, and separate objective display), animated throttle/stick, seat shift on turns, pitch cabin lighting, and right-screen fishing progress. Switch to Cockpit view via **Pause menu → Camera** *(or D-pad Left = `C` in the `sticks` profile; on keyboard `V` toggles cockpit and `Alt` + mouse looks around)*.
+- **655 bundled English voice clips** (up from 615): all 106 existing M.A.I. story/radio/tutorial lines re-recorded with a lighter radio effect, plus **40 new non-blocking in-flight M.A.I. warnings & reactions** (low hull integrity, radiation, excessive pressure, full hold, close calls, big fights, fish caught/lost, rescues, salvage, safe depth, and quiet stretches; story dialogue takes priority). Adjust or mute under **Options → Audio → Dialogue volume**.
+
+#### Also included from [Abyssal 1.31.1](https://github.com/TheWWWorm/abyssal/releases/tag/v1.31.1) *(rolled into this release)*
+- Wildlife now swims outside the station after docking, and harpoons / other flight effects clear cleanly as the station opens.
+- Small fish schools turn gradually when reversing direction instead of snapping.
+- Voice polish: M.A.I. now pronounces "careful" correctly, and the pirate, Raoul, and Jack now have separately performed cries/grunts while keeping each character's speaking voice for the words that follow.
+- Local voice generator refreshes the four revised cues when resuming a bake *(note: any older local `voices-en-v2` pack overrides bundled dialogue — move it aside or regenerate it to hear the new 1.31.1 / 1.33.0 recordings)*.
 
 ### Upgrading from v0.1.2 (1.31.0) or v0.1.1 (1.30.0)
 1. **Upgrading from v0.1.2 (1.31.0):** Simply overwrite `abyssal/` with the new files from `Abyssal-PortMaster.zip`.
