@@ -82,6 +82,16 @@ Put your `deep.abyss` file into the **`abyssal/pack/`** folder on your SD card:
 - Weston runtime `weston_pkg_0.2` (PortMaster downloads it automatically with Wi-Fi)
 - OpenGL ES 3 GPU, about 1 GB RAM
 
+## Launchers — what's the difference?
+
+All three `.sh` scripts launch the **exact same game** (`abyssal/abyssal.arm64` inside `weston_pkg_0.2`, sharing the same saves in `abyssal/conf/` and display settings in `abyssal/weston_mode.txt`). The only difference is which `gptokeyb` controller profile (`.gptk`) each launcher loads:
+
+| Launcher | `.gptk` profile | How controls work | When to use it |
+|---|---|---|---|
+| **`Abyssal.sh`** | Reads `abyssal/profile.txt` → `abyssal_dpad.gptk` or `abyssal_sticks.gptk` | Maps buttons to **in-flight keyboard controls** (D-pad Left/Right = `A`/`D` to turn, `A` = `Space` to fire, `L1`/`R1` = throttle, `L2` = boost, `R2` = autopilot, `Start` = map). Supports `dpad`, `sticks`, or `auto` dual-stick detection. | **Normal gameplay** (flying, combat, docking). Menu sliders that expect real Left/Right arrows won't work well in `dpad` mode. |
+| **`Abyssal Setup.sh`** | `abyssal_menu.gptk` | Maps buttons to **real menu/keyboard navigation keys** (D-pad = `Up`/`Down`/`Left`/`Right` arrows, `A`/`Start` = `Enter`, `B` = `Esc`, `L1`/`R1` = `PageUp`/`PageDown`, `L2`/`R2` = `Left`/`Right`). | **First-time `deep.abyss` import** and adjusting **Settings sliders**. *(Can double-press / scroll too fast on devices where Godot also reads the gamepad natively.)* |
+| **`Abyssal Setup Native.sh`** | `abyssal_native.gptk` *(intentionally empty)* | **No key remapping** — Godot reads your handheld's gamepad natively; `gptokeyb` only stays loaded so **Select + Start** can quit. | Use if **Abyssal Setup** scrolls too fast or double-registers buttons (improved in Abyssal 1.31.0+ for native D-pad dropdowns, menus, and chart controls). |
+
 ## How it works
 - `Abyssal.sh` finds its own folder, mounts the Weston runtime, starts `gptokeyb` (buttons to keyboard),
   then launches `abyssal.arm64` with `--rendering-driver opengl3_es` inside Weston.

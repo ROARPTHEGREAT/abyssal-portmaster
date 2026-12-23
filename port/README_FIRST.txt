@@ -86,6 +86,18 @@ STEP 3 - Import deep.abyss on your handheld (one time)
       Audio    -> Dialogue volume: 655 English voice lines + M.A.I. flight commentary play by default; set to 0% to mute.
  7. Quit via pause menu, or Select+Start. Next time just launch "Abyssal" directly!
 
+WHICH LAUNCHER SHOULD I OPEN?
+ All three .sh scripts launch the EXACT same game and share the same saves (abyssal/conf/).
+ The only difference is how your buttons are mapped:
+  - Abyssal.sh              -> Normal gameplay (flight controls via abyssal_dpad.gptk or
+                               abyssal_sticks.gptk, selected by abyssal/profile.txt).
+  - Abyssal Setup.sh        -> Menus & first-time import (maps D-pad to real arrow keys via
+                               abyssal_menu.gptk so sliders and file dialogs work).
+  - Abyssal Setup Native.sh -> Same as Setup, but with NO key remapping (abyssal_native.gptk
+                               is empty; Godot reads the gamepad directly while Select+Start
+                               still quits). Use this if Abyssal Setup scrolls too fast or
+                               double-registers buttons.
+
 STEP 4 - Play
  Ports -> "Abyssal"  (flight layout)
    D-pad Up/Down  pitch      D-pad Left/Right  turn
