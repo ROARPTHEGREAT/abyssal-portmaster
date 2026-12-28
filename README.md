@@ -1,9 +1,41 @@
-# Abyssal for PortMaster (community port)
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/game/ui/abyssal-icon.png" alt="Abyssal icon" width="128" height="128">
+
+# Abyssal
+
+**The Abyssal engine for Deep 3D: Submarine Odyssey, on your handheld**
+
+A [PortMaster](https://portmaster.games) port by [ROARPTHEGREAT](https://github.com/ROARPTHEGREAT)
+
+[![Latest release](https://img.shields.io/github/v/release/ROARPTHEGREAT/abyssal-portmaster?style=flat-square&label=release&color=2ea44f)](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases/latest) [![Downloads](https://img.shields.io/github/downloads/ROARPTHEGREAT/abyssal-portmaster/total?style=flat-square&color=1f6feb)](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases) ![Tested on RG34XXSP](https://img.shields.io/badge/tested_on-RG34XXSP-8957e5?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-6e7681?style=flat-square)](LICENSE)
+
+[**Download**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases/latest) &nbsp;·&nbsp; [**Install**](#quick-install-for-players) &nbsp;·&nbsp; [**Report a problem**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/issues) &nbsp;·&nbsp; [**More ports**](#more-ports)
+
+</div>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/nodal-red-water.jpg"><img src="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/nodal-red-water.jpg" alt="Abyssal screenshot 1" width="100%"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/plasma-fight.jpg"><img src="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/plasma-fight.jpg" alt="Abyssal screenshot 2" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/headlights-blue-water.jpg"><img src="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/headlights-blue-water.jpg" alt="Abyssal screenshot 3" width="100%"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/gurevich-station.jpg"><img src="https://raw.githubusercontent.com/TheWWWorm/abyssal/61e700fce5bac36065c9a1143732c5bff08a2a74/docs/screenshots/gurevich-station.jpg" alt="Abyssal screenshot 4" width="100%"></a></td>
+  </tr>
+</table>
+
+<sub>Screenshots and icon come from the [Abyssal engine](https://github.com/TheWWWorm/abyssal) by TheWWWorm and belong to their owners.</sub>
+
+## About
 
 Launcher files that let the **[Abyssal](https://github.com/TheWWWorm/abyssal)** engine
 (a Godot engine edition for *Deep 3D: Submarine Odyssey*) run on handhelds through
 **[PortMaster](https://portmaster.games)**.
 
+> [!NOTE]
 > **Status: experimental.** Confirmed running on an Anbernic **RG34XX SP** (Stock OS MOD with PortMaster).
 > Other devices are predictions. See [`port/DEVICES.txt`](port/DEVICES.txt).
 
@@ -131,3 +163,36 @@ More detail in [CREDITS.md](CREDITS.md).
 - **No Copyrighted Game Data Included:** This repository and its releases contain **only** PortMaster launcher scripts, controller mappings, documentation, and (in GitHub Release packages starting with v0.1.2) the open-source **Abyssal** engine runtime. **No original `.jar` files and no converted `.abyss` content packs are included, hosted, or linked here.**
 - **Bring Your Own Game (BYOG):** You must legally obtain and supply your own copy of *Deep 3D: Submarine Odyssey* (`.jar`) to generate a private `deep.abyss` pack for personal use. Do not share or redistribute your `.jar` or converted `.abyss` files.
 - **Third-Party Software:** The Abyssal engine by [TheWWWorm](https://github.com/TheWWWorm/abyssal) is licensed under the Apache License 2.0 (see `abyssal/LICENSE.md`, `abyssal/GODOT_LICENSES.txt`, and `abyssal/THIRD_PARTY_NOTICES.md`). Launcher scripts and documentation in this repository are licensed under the MIT License. Not affiliated with Fishlabs, Anbernic, PortMaster, or TheWWWorm.
+
+## More ports
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/altos-adventure-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/59/e8/6c59e8a7-4f22-b9be-1845-90068e9d3416/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Alto's Adventure</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/altos-odyssey-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c7/ab/8b/c7ab8bfc-54af-0115-f322-fcc09edeb2b0/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Alto's Odyssey</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/portmaster-altocollection"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2837600/header.jpg" alt="" height="56"><br><sub><b>The Alto Collection</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/darkside-detective-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/20/28/a3202848-ec1c-7442-0029-b85c649d07b4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" height="56"><br><sub><b>The Darkside Detective</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/darkside-detective-2-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b8/10/a9/b810a9d2-15d1-09cf-684d-09a332c7f67d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" height="56"><br><sub><b>The Darkside Detective 2</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/gtasa-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/02/f2/c002f295-cf73-0278-8e73-d8d1f9e7a9af/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Grand Theft Auto: San Andreas</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/happywheels-portmaster"><img src="https://play-lh.googleusercontent.com/1kcsMeVcPtBj6bV3wQWuLBcpfdWekxjMt3eXo5dRXr9NfEt2i5lIe-mKSLrPwyfTt40Fctysl-jZnZdsiB9CkQ=s256" alt="" height="56"><br><sub><b>Happy Wheels</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/lasthorizon-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple69/v4/55/6c/6c/556c6c7f-bb08-b9d9-2821-0781a730be15/mzl.gkcplfbf.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Last Horizon</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/pikuniku-portmaster"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/572890/header.jpg" alt="" height="56"><br><sub><b>Pikuniku</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/spacegrunts-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/35/21/a9352153-73f2-292c-7a5e-002e3a1881d2/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Space Grunts</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/spacegrunts2-portmaster"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/30/c8/c8/30c8c883-0025-c6aa-c382-020ff0be6798/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/256x256bb.jpg" alt="" height="56"><br><sub><b>Space Grunts 2</b></sub></a></td>
+    <td align="center" width="25%"><a href="https://github.com/ROARPTHEGREAT/galaxyonfire-portmaster"><img src="https://raw.githubusercontent.com/TheWWWorm/galaxian/61cabf492fb54c1655cbba8ab10a94c80fc6fc0b/docs/branding/icon.png" alt="" height="56"><br><sub><b>Galaxy on Fire</b></sub></a></td>
+  </tr>
+</table>
+
+<div align="center">
+
+### Follow me
+
+[![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/rafiqurrahmanpriyam) [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/rafiqurrahmanpriyam)
+
+If this port works for you, a star helps other players find it.
+
+</div>
