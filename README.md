@@ -164,6 +164,16 @@ More detail in [CREDITS.md](CREDITS.md).
 - **Bring Your Own Game (BYOG):** You must legally obtain and supply your own copy of *Deep 3D: Submarine Odyssey* (`.jar`) to generate a private `deep.abyss` pack for personal use. Do not share or redistribute your `.jar` or converted `.abyss` files.
 - **Third-Party Software:** The Abyssal engine by [TheWWWorm](https://github.com/TheWWWorm/abyssal) is licensed under the Apache License 2.0 (see `abyssal/LICENSE.md`, `abyssal/GODOT_LICENSES.txt`, and `abyssal/THIRD_PARTY_NOTICES.md`). Launcher scripts and documentation in this repository are licensed under the MIT License. Not affiliated with Fishlabs, Anbernic, PortMaster, or TheWWWorm.
 
+## Main contributor
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/ROARPTHEGREAT"><img src="https://github.com/ROARPTHEGREAT.png?size=160" alt="ROARPTHEGREAT" width="80" height="80"><br><b>ROARPTHEGREAT</b></a><br><sub>Port creator and maintainer</sub></td>
+  </tr>
+</table>
+
+Want to help? Read the [contributing guide](https://github.com/ROARPTHEGREAT/.github/blob/main/CONTRIBUTING.md).
+
 ## More ports
 
 <table>
