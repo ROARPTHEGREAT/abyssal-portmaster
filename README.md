@@ -10,7 +10,7 @@ A [PortMaster](https://portmaster.games) port by [ROARPTHEGREAT](https://github.
 
 [![Latest release](https://img.shields.io/github/v/release/ROARPTHEGREAT/abyssal-portmaster?style=flat-square&label=release&color=2ea44f)](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases/latest) [![Downloads](https://img.shields.io/github/downloads/ROARPTHEGREAT/abyssal-portmaster/total?style=flat-square&color=1f6feb)](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases) ![Tested on RG34XXSP](https://img.shields.io/badge/tested_on-RG34XXSP-8957e5?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-6e7681?style=flat-square)](LICENSE)
 
-[**Download**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases/latest) &nbsp;·&nbsp; [**Install**](#quick-install-for-players) &nbsp;·&nbsp; [**Wiki guide**](https://github.com/ROARPTHEGREAT/ROARPTHEGREAT/wiki/Abyssal) &nbsp;·&nbsp; [**Report a problem**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/issues) &nbsp;·&nbsp; [**More ports**](#more-ports)
+[**Download**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/releases/latest) &nbsp;·&nbsp; [**Install**](#quick-install-for-players) &nbsp;·&nbsp; [**Wiki**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/wiki) &nbsp;·&nbsp; [**Report a problem**](https://github.com/ROARPTHEGREAT/abyssal-portmaster/issues) &nbsp;·&nbsp; [**More ports**](#more-ports)
 
 </div>
 
